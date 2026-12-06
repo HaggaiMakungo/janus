@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Scam Shield — Detect, Explain, Prevent</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">🛡️</div>
+      <div>
+        <h1>AI Scam Shield</h1>
+        <p class="subtitle">Privacy-First Hybrid Detection &bull; Detect &bull; Explain &bull; Prevent &bull; Empower Everyone</p>
+      </div>
+    </div>
+    <div class="topbar-links">
+      <a href="/demo/phishing_email.html" target="_blank" rel="noopener" class="chip-link">Demo: Phishing Email</a>
+      <a href="/demo/prompt_injection_scam.html" target="_blank" rel="noopener" class="chip-link">Demo: Prompt Injection</a>
+      <a href="/demo/legitimate_email.html" target="_blank" rel="noopener" class="chip-link">Demo: Safe Receipt</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="panel scanner-panel">
+      <div class="tabs" role="tablist">
+        <button id="tab-text-btn" class="tab-btn active" role="tab" aria-selected="true" type="button">Page / Message Scanner</button>
+        <button id="tab-image-btn" class="tab-btn" role="tab" aria-selected="false" type="button">Screenshot Dropzone</button>
+      </div>
+
+      <div id="tab-text-panel" class="tab-content active">
+        <div class="demo-bar">
+          <span class="demo-label">1-Click Scam Demos:</span>
+          <button type="button" class="demo-btn" data-demo="mobile_money">Mobile Money / UPI Scam</button>
+          <button type="button" class="demo-btn" data-demo="paypal_phish">PayPal Link Spoof</button>
+          <button type="button" class="demo-btn" data-demo="prompt_injection">Giveaway + Prompt Injection</button>
+          <button type="button" class="demo-btn" data-demo="legitimate">Legitimate Order</button>
+        </div>
+
+        <form id="scan-form" class="scan-form">
+          <label class="field-label" for="url-input">Suspicious URL or Sender Domain (optional)</label>
+          <input id="url-input" type="text" placeholder="e.g. http://paypa1-account-alert.top/verify" />
+
+          <label class="field-label" for="text-input">Paste Email, SMS, WhatsApp, or Webpage Text</label>
+          <textarea id="text-input" rows="7" placeholder="Paste any suspicious message here, or pick a 1-click demo above..."></textarea>
+
+          <div id="demo-meta-banner" class="meta-banner hidden"></div>
+
+          <div class="scan-actions">
+            <div id="local-privacy-preview" class="privacy-pill">
+              🔒 Local PII scrubber ready (emails, phones, cards, PINs scrubbed before AI)
+            </div>
+            <button id="scan-btn" class="primary-btn" type="submit">Scan Now</button>
+          </div>
+        </form>
+
+        <div id="xray-section" class="xray-section hidden">
+          <div class="xray-header">
+            <h3>X-Ray Highlighted Breakdown</h3>
+            <span class="xray-hint">Hover or click any highlighted phrase to inspect the tactic</span>
+          </div>
+          <div id="xray-output" class="xray-output"></div>
+          <div id="xray-tooltip" class="xray-tooltip hidden" role="status">
+            <div id="xray-tooltip-tactic" class="tooltip-tactic"></div>
+            <div id="xray-tooltip-explanation" class="tooltip-explanation"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-image-panel" class="tab-content">
+        <div id="dropzone" class="dropzone" tabindex="0">
+          <input id="image-input" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+          <div class="dropzone-icon">📸</div>
+          <p class="dropzone-title">Drop a suspicious SMS, WhatsApp, or UPI screenshot here</p>
+          <p class="dropzone-sub">Supports PNG, JPEG, WEBP (max 5 MB) &bull; Analyzed with Gemini Vision</p>
+          <button id="choose-image-btn" type="button" class="secondary-btn">Choose Screenshot</button>
+        </div>
+
+        <div id="image-preview-wrap" class="image-preview-wrap hidden">
+          <img id="image-preview" alt="Uploaded screenshot preview" />
+          <button id="scan-image-btn" type="button" class="primary-btn">Analyze Screenshot</button>
+        </div>
+
+        <div id="image-extracted-wrap" class="xray-section hidden">
+          <div class="xray-header">
+            <h3>Extracted Screenshot Text &amp; Red Flags</h3>
+          </div>
+          <pre id="image-extracted-text" class="extracted-pre"></pre>
+          <ul id="image-red-flags" class="flag-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel report-panel">
+      <div class="report-header">
+        <h2>Intelligence Report</h2>
+        <label class="toggle-wrap" title="Switch between technical security details and plain-English explanation">
+          <input id="simple-mode-toggle" type="checkbox" />
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">Simple Mode (No Jargon)</span>
+        </label>
+      </div>
+
+      <div id="report-empty" class="report-empty">
+        <div class="empty-shield">🛡️</div>
+        <h3>Ready to Scan</h3>
+        <p>Run a 1-click demo, paste a suspicious message, or drop a screenshot to see the hybrid deterministic + AI breakdown.</p>
+      </div>
+
+      <div id="report-loading" class="report-loading hidden">
+        <div class="spinner"></div>
+        <p>Running deterministic checks, RDAP domain age lookup, and AI tactic analysis...</p>
+      </div>
+
+      <div id="report-error" class="report-error hidden"></div>
+
+      <div id="report-content" class="report-content hidden">
+        <div class="score-hero">
+          <div id="score-ring" class="score-ring">
+            <span id="score-value" class="score-value">0</span>
+            <span class="score-max">/100</span>
+          </div>
+          <div class="score-meta">
+            <div class="badge-row">
+              <span id="verdict-pill" class="verdict-pill">SAFE</span>
+              <span id="engine-pill" class="engine-pill">offline</span>
+            </div>
+            <div id="score-breakdown" class="score-breakdown"></div>
+            <div id="privacy-badge" class="privacy-badge hidden"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 id="summary-heading">Analysis Summary</h3>
+          <p id="summary-text" class="summary-text"></p>
+        </div>
+
+        <div id="brand-card" class="card brand-card hidden">
+          <h3>Official Verification Tip</h3>
+          <p id="brand-name" class="brand-name"></p>
+          <p id="brand-tip" class="brand-tip"></p>
+        </div>
+
+        <div class="card">
+          <h3>Hard Evidence &amp; Heuristic Signals</h3>
+          <div id="rdap-pill" class="rdap-pill hidden"></div>
+          <ul id="signals-list" class="signals-list"></ul>
+        </div>
+
+        <div class="card">
+          <h3>What To Do Next</h3>
+          <ul id="steps-list" class="steps-list"></ul>
+        </div>
+
+        <div class="panic-wrap">
+          <button id="panic-btn" type="button" class="panic-btn">
+            🚨 I Already Clicked / Replied — Show Emergency Steps
+          </button>
+          <div id="panic-card" class="card panic-card hidden">
+            <h3>Immediate Damage-Control Checklist</h3>
+            <ul id="panic-list" class="steps-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Built for PromptWars 2026 &bull; Hybrid Risk Engine: <code>max(hard_evidence, ai_score)</code> &bull; Zero-XSS DOM Rendering</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

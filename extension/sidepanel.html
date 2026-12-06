@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Scam Shield</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="sp-header">
+    <div class="sp-title-row">
+      <span aria-hidden="true">🛡️</span>
+      <h1>AI Scam Shield</h1>
+    </div>
+    <button id="settings-toggle" class="icon-btn" type="button" title="Settings">⚙️</button>
+  </header>
+
+  <section id="settings-drawer" class="settings-drawer hidden">
+    <label for="backend-url">Backend URL</label>
+    <input id="backend-url" type="text" placeholder="http://localhost:7860" />
+    <label for="shield-token">X-Shield-Token</label>
+    <input id="shield-token" type="password" placeholder="promptwars-shield-demo-token" />
+    <button id="save-settings-btn" class="secondary-btn" type="button">Save Settings</button>
+    <span id="settings-status" class="status-note"></span>
+  </section>
+
+  <nav class="sp-tabs">
+    <button id="sp-tab-page" class="sp-tab active" type="button">Page Scan</button>
+    <button id="sp-tab-shot" class="sp-tab" type="button">Screenshot</button>
+  </nav>
+
+  <main class="sp-main">
+    <section id="sp-panel-page" class="sp-panel active">
+      <p class="sp-note">Dormant by default (<code>activeTab</code> only). Nothing is read until you click Scan.</p>
+      <button id="scan-page-btn" class="primary-btn" type="button">Scan This Page</button>
+    </section>
+
+    <section id="sp-panel-shot" class="sp-panel">
+      <div id="sp-dropzone" class="sp-dropzone">
+        <input id="sp-file-input" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+        <p>Drop SMS / WhatsApp screenshot or click to choose</p>
+        <button id="sp-choose-btn" class="secondary-btn" type="button">Choose Image</button>
+      </div>
+      <img id="sp-preview" class="sp-preview hidden" alt="Screenshot preview" />
+      <button id="sp-scan-shot-btn" class="primary-btn hidden" type="button">Analyze Screenshot</button>
+    </section>
+
+    <div id="sp-loading" class="sp-loading hidden">Scanning...</div>
+    <div id="sp-error" class="sp-error hidden"></div>
+
+    <section id="sp-report" class="sp-report hidden">
+      <div class="sp-score-row">
+        <div id="sp-score-badge" class="sp-score-badge">0/100</div>
+        <div>
+          <div id="sp-verdict" class="sp-verdict">SAFE</div>
+          <div id="sp-engine" class="sp-engine"></div>
+        </div>
+      </div>
+
+      <div id="sp-privacy-badge" class="sp-privacy hidden"></div>
+
+      <label class="sp-toggle">
+        <input id="sp-simple-toggle" type="checkbox" />
+        <span>Simple Mode (No Jargon)</span>
+      </label>
+
+      <div class="sp-card">
+        <h2>Summary</h2>
+        <p id="sp-summary"></p>
+      </div>
+
+      <div id="sp-brand-card" class="sp-card hidden">
+        <h2>Official Verification Tip</h2>
+        <p id="sp-brand-name" class="bold"></p>
+        <p id="sp-brand-tip"></p>
+      </div>
+
+      <div class="sp-card">
+        <h2>Detected Signals</h2>
+        <ul id="sp-signals"></ul>
+      </div>
+
+      <div class="sp-card">
+        <h2>Recommended Next Steps</h2>
+        <ul id="sp-steps"></ul>
+      </div>
+
+      <button id="sp-panic-btn" class="panic-btn" type="button">🚨 I Already Clicked / Replied</button>
+      <div id="sp-panic-card" class="sp-card panic-card hidden">
+        <h2>Emergency Checklist</h2>
+        <ul id="sp-panic-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
