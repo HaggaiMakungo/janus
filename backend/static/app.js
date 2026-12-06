@@ -119,6 +119,8 @@
   const scoreRing = document.getElementById("score-ring");
   const scoreArc = document.getElementById("score-arc");
   const scoreValue = document.getElementById("score-value");
+  const janusCut = document.getElementById("janus-cut");
+  const janusRight = document.getElementById("janus-right");
   const healthStatusPill = document.getElementById("health-status-pill");
   const verdictPill = document.getElementById("verdict-pill");
   const enginePill = document.getElementById("engine-pill");
@@ -199,8 +201,10 @@
 
   function switchTab(mode) {
     const isText = mode === "text";
-    tabTextBtn.classList.toggle("active", isText);
-    tabImageBtn.classList.toggle("active", !isText);
+    tabTextBtn.classList.toggle("bone", isText);
+    tabTextBtn.classList.toggle("ghost", !isText);
+    tabImageBtn.classList.toggle("bone", !isText);
+    tabImageBtn.classList.toggle("ghost", isText);
     tabTextPanel.classList.toggle("active", isText);
     tabImagePanel.classList.toggle("active", !isText);
   }
@@ -295,23 +299,31 @@
 
     scoreValue.textContent = String(data.risk_score);
     if (scoreArc) {
-      const circumference = 264;
+      const circumference = 239;
       const clamped = Math.max(0, Math.min(100, Number(data.risk_score) || 0));
       scoreArc.style.strokeDashoffset = String(circumference - (clamped / 100) * circumference);
     }
-    scoreRing.classList.remove("caution", "high");
-    verdictPill.classList.remove("caution", "high");
+    scoreRing.classList.remove("safe", "caution", "high");
+    verdictPill.classList.remove("safe", "caution", "high");
 
     if (data.verdict === "HIGH_RISK") {
       scoreRing.classList.add("high");
       verdictPill.classList.add("high");
       verdictPill.textContent = "HIGH RISK";
+      if (janusCut) janusCut.setAttribute("fill", "#e5484d");
+      if (janusRight) janusRight.setAttribute("fill", "#e5484d");
     } else if (data.verdict === "CAUTION") {
       scoreRing.classList.add("caution");
       verdictPill.classList.add("caution");
       verdictPill.textContent = "CAUTION";
+      if (janusCut) janusCut.setAttribute("fill", "#f5c518");
+      if (janusRight) janusRight.setAttribute("fill", "#f5c518");
     } else {
+      scoreRing.classList.add("safe");
+      verdictPill.classList.add("safe");
       verdictPill.textContent = "SAFE";
+      if (janusCut) janusCut.setAttribute("fill", "#34d399");
+      if (janusRight) janusRight.setAttribute("fill", "#eceae4");
     }
 
     enginePill.textContent = `Engine: ${data.engine}`;
