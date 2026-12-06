@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JANUS // AI Scam Shield</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
@@ -37,8 +40,14 @@
     <!-- Centered Segmented Pill Dock + Separate External Demo Pages Pill -->
     <nav class="dock-wrap" aria-label="Primary Navigation">
       <div class="dock" role="tablist">
-        <button id="tab-text-btn" class="pill bone" role="tab" aria-selected="true" type="button">Page / Message</button>
-        <button id="tab-image-btn" class="pill ghost" role="tab" aria-selected="false" type="button">Screenshot Drop</button>
+        <button id="tab-text-btn" class="pill bone" role="tab" aria-selected="true" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.5 6.5 0 1 1 9.5 3Z"/></svg>
+          Page / Message
+        </button>
+        <button id="tab-image-btn" class="pill ghost" role="tab" aria-selected="false" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3L7.17 5H4C2.9 5 2 5.9 2 7V19C2 20.1 2.9 21 4 21H20C21.1 21 22 20.1 22 19V7C22 5.9 21.1 5 20 5H16.83L15 3H9ZM12 18C9.24 18 7 15.76 7 13C7 10.24 9.24 8 12 8C14.76 8 17 10.24 17 13C17 15.76 14.76 18 12 18Z"/></svg>
+          Screenshot Drop
+        </button>
       </div>
       <div class="dock demo-dock" aria-label="External Extension Demo Pages">
         <span class="dock-label">Extension Demos:</span>
@@ -69,10 +78,22 @@
 
         <div class="rail-divider"></div>
         <div class="rail-label">1-CLICK SCENARIOS</div>
-        <button type="button" class="pill demo-btn" data-demo="mobile_money">Mobile Money / UPI</button>
-        <button type="button" class="pill demo-btn" data-demo="paypal_phish">PayPal Link Spoof</button>
-        <button type="button" class="pill demo-btn" data-demo="prompt_injection">Prompt Injection</button>
-        <button type="button" class="pill demo-btn" data-demo="legitimate">Safe Receipt</button>
+        <button type="button" class="pill demo-btn" data-demo="mobile_money">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2H17C18.1 2 19 2.9 19 4V20C19 21.1 18.1 22 17 22H7C5.9 22 5 21.1 5 20V4C5 2.9 5.9 2 7 2ZM12 20C12.55 20 13 19.55 13 19C13 18.45 12.55 18 12 18C11.45 18 11 18.45 11 19C11 19.55 11.45 20 12 20Z"/></svg>
+          Mobile Money / UPI
+        </button>
+        <button type="button" class="pill demo-btn" data-demo="paypal_phish">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z"/></svg>
+          PayPal Link Spoof
+        </button>
+        <button type="button" class="pill demo-btn" data-demo="prompt_injection">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L4 5.5V11.5C4 16.9 7.4 21.8 12 23C16.6 21.8 20 16.9 20 11.5V5.5L12 2ZM13 15H11V13H13V15ZM13 11H11V6H13V11Z"/></svg>
+          Prompt Injection
+        </button>
+        <button type="button" class="pill demo-btn" data-demo="legitimate">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM10 17L5 12L6.41 10.59L10 14.17L17.59 6.58L19 8L10 17Z"/></svg>
+          Safe Receipt
+        </button>
 
         <div class="rail-divider"></div>
         <label class="simple-toggle">
@@ -81,7 +102,10 @@
           <span>Simple Mode (No Jargon)</span>
         </label>
 
-        <button id="panic-btn" type="button" class="pill red panic-btn">I Already Clicked</button>
+        <button id="panic-btn" type="button" class="pill red panic-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.5 2C9.67 2 9 2.67 9 3.5V11H8V5.5C8 4.67 7.33 4 6.5 4C5.67 4 5 4.67 5 5.5V14.2C5 18.51 8.49 22 12.8 22H14C17.87 22 21 18.87 21 15V8.5C21 7.67 20.33 7 19.5 7C18.67 7 18 7.67 18 8.5V11H17V4.5C17 3.67 16.33 3 15.5 3C14.67 3 14 3.67 14 4.5V11H13V3.5C13 2.67 12.33 2 11.5 2H10.5Z"/></svg>
+          I Already Clicked
+        </button>
       </aside>
 
       <!-- Column 2: Center Scanner & X-Ray Stage -->
