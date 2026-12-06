@@ -117,7 +117,9 @@
   const reportContent = document.getElementById("report-content");
 
   const scoreRing = document.getElementById("score-ring");
+  const scoreArc = document.getElementById("score-arc");
   const scoreValue = document.getElementById("score-value");
+  const healthStatusPill = document.getElementById("health-status-pill");
   const verdictPill = document.getElementById("verdict-pill");
   const enginePill = document.getElementById("engine-pill");
   const scoreBreakdown = document.getElementById("score-breakdown");
@@ -211,6 +213,8 @@
       const key = btn.getAttribute("data-demo");
       const demo = DEMOS[key];
       if (!demo) return;
+      document.querySelectorAll(".demo-btn").forEach((b) => b.classList.remove("selected"));
+      btn.classList.add("selected");
       urlInput.value = demo.url;
       textInput.value = demo.text;
       activeDemoLinks = demo.links;
@@ -290,6 +294,11 @@
     reportContent.classList.remove("hidden");
 
     scoreValue.textContent = String(data.risk_score);
+    if (scoreArc) {
+      const circumference = 264;
+      const clamped = Math.max(0, Math.min(100, Number(data.risk_score) || 0));
+      scoreArc.style.strokeDashoffset = String(circumference - (clamped / 100) * circumference);
+    }
     scoreRing.classList.remove("caution", "high");
     verdictPill.classList.remove("caution", "high");
 
@@ -501,4 +510,21 @@
       showError(`Screenshot upload error: ${err.message}`);
     }
   });
+
+  if (healthStatusPill) {
+    fetch("/health")
+      .then((r) => r.json())
+      .then((h) => {
+        if (h.adaption_configured && h.gemini_configured) {
+          healthStatusPill.textContent = "🟢 Adaption + Gemini Online";
+        } else if (h.adaption_configured || h.gemini_configured) {
+          healthStatusPill.textContent = "🟢 AI Engine Online";
+        } else {
+          healthStatusPill.textContent = "🟡 Offline Deterministic Mode";
+        }
+      })
+      .catch(() => {
+        healthStatusPill.textContent = "🟡 Offline";
+      });
+  }
 })();

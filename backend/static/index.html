@@ -7,43 +7,65 @@
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
   <header class="topbar">
     <div class="brand">
       <div class="brand-badge" aria-hidden="true">🛡️</div>
       <div>
-        <h1>AI Scam Shield</h1>
-        <p class="subtitle">Privacy-First Hybrid Detection &bull; Detect &bull; Explain &bull; Prevent &bull; Empower Everyone</p>
+        <div class="brand-title-row">
+          <h1>AI Scam Shield</h1>
+          <span id="health-status-pill" class="health-pill">Checking engines...</span>
+        </div>
+        <p class="subtitle">Privacy-First Hybrid Scam Detection &bull; Detect &bull; Explain &bull; Prevent &bull; Empower Everyone</p>
       </div>
     </div>
     <div class="topbar-links">
-      <a href="/demo/phishing_email.html" target="_blank" rel="noopener" class="chip-link">Demo: Phishing Email</a>
-      <a href="/demo/prompt_injection_scam.html" target="_blank" rel="noopener" class="chip-link">Demo: Prompt Injection</a>
-      <a href="/demo/legitimate_email.html" target="_blank" rel="noopener" class="chip-link">Demo: Safe Receipt</a>
+      <a href="/demo/phishing_email.html" target="_blank" rel="noopener" class="chip-link">🎣 Phishing Demo</a>
+      <a href="/demo/prompt_injection_scam.html" target="_blank" rel="noopener" class="chip-link">💉 Prompt Injection Demo</a>
+      <a href="/demo/legitimate_email.html" target="_blank" rel="noopener" class="chip-link">✅ Safe Receipt Demo</a>
     </div>
   </header>
+
+  <section class="trust-strip" aria-label="Security Architecture Guarantees">
+    <div class="trust-item"><span class="trust-dot"></span><strong>Local PII Scrubbing</strong> before AI</div>
+    <div class="trust-item"><span class="trust-dot"></span><strong>Hard-Evidence Floor</strong> blocks prompt injection</div>
+    <div class="trust-item"><span class="trust-dot"></span><strong>RDAP Domain Age</strong> + Homoglyph checks</div>
+    <div class="trust-item"><span class="trust-dot"></span><strong>Zero-XSS</strong> Shadow DOM &amp; <code>textContent</code></div>
+  </section>
 
   <main class="workspace">
     <section class="panel scanner-panel">
       <div class="tabs" role="tablist">
-        <button id="tab-text-btn" class="tab-btn active" role="tab" aria-selected="true" type="button">Page / Message Scanner</button>
-        <button id="tab-image-btn" class="tab-btn" role="tab" aria-selected="false" type="button">Screenshot Dropzone</button>
+        <button id="tab-text-btn" class="tab-btn active" role="tab" aria-selected="true" type="button">
+          🔍 Page / Message Scanner
+        </button>
+        <button id="tab-image-btn" class="tab-btn" role="tab" aria-selected="false" type="button">
+          📸 Screenshot Dropzone
+        </button>
       </div>
 
       <div id="tab-text-panel" class="tab-content active">
-        <div class="demo-bar">
-          <span class="demo-label">1-Click Scam Demos:</span>
-          <button type="button" class="demo-btn" data-demo="mobile_money">Mobile Money / UPI Scam</button>
-          <button type="button" class="demo-btn" data-demo="paypal_phish">PayPal Link Spoof</button>
-          <button type="button" class="demo-btn" data-demo="prompt_injection">Giveaway + Prompt Injection</button>
-          <button type="button" class="demo-btn" data-demo="legitimate">Legitimate Order</button>
+        <div class="demo-section">
+          <div class="demo-label">1-Click Attack &amp; Baseline Scenarios</div>
+          <div class="demo-bar">
+            <button type="button" class="demo-btn" data-demo="mobile_money">📱 Mobile Money / UPI</button>
+            <button type="button" class="demo-btn" data-demo="paypal_phish">💳 PayPal Link Spoof</button>
+            <button type="button" class="demo-btn" data-demo="prompt_injection">💉 Prompt Injection Scam</button>
+            <button type="button" class="demo-btn" data-demo="legitimate">✅ Legitimate Order</button>
+          </div>
         </div>
 
         <form id="scan-form" class="scan-form">
-          <label class="field-label" for="url-input">Suspicious URL or Sender Domain (optional)</label>
-          <input id="url-input" type="text" placeholder="e.g. http://paypa1-account-alert.top/verify" />
+          <div class="field-group">
+            <label class="field-label" for="url-input">Suspicious URL or Sender Domain (optional)</label>
+            <input id="url-input" type="text" placeholder="e.g. http://paypa1-account-alert.top/verify" />
+          </div>
 
-          <label class="field-label" for="text-input">Paste Email, SMS, WhatsApp, or Webpage Text</label>
-          <textarea id="text-input" rows="7" placeholder="Paste any suspicious message here, or pick a 1-click demo above..."></textarea>
+          <div class="field-group">
+            <label class="field-label" for="text-input">Paste Email, SMS, WhatsApp, or Webpage Text</label>
+            <textarea id="text-input" rows="7" placeholder="Paste any suspicious message here, or pick a 1-click scenario above..."></textarea>
+          </div>
 
           <div id="demo-meta-banner" class="meta-banner hidden"></div>
 
@@ -51,7 +73,7 @@
             <div id="local-privacy-preview" class="privacy-pill">
               🔒 Local PII scrubber ready (emails, phones, cards, PINs scrubbed before AI)
             </div>
-            <button id="scan-btn" class="primary-btn" type="submit">Scan Now</button>
+            <button id="scan-btn" class="primary-btn" type="submit">Scan Now →</button>
           </div>
         </form>
 
@@ -79,7 +101,7 @@
 
         <div id="image-preview-wrap" class="image-preview-wrap hidden">
           <img id="image-preview" alt="Uploaded screenshot preview" />
-          <button id="scan-image-btn" type="button" class="primary-btn">Analyze Screenshot</button>
+          <button id="scan-image-btn" type="button" class="primary-btn">Analyze Screenshot →</button>
         </div>
 
         <div id="image-extracted-wrap" class="xray-section hidden">
@@ -104,13 +126,19 @@
 
       <div id="report-empty" class="report-empty">
         <div class="empty-shield">🛡️</div>
-        <h3>Ready to Scan</h3>
-        <p>Run a 1-click demo, paste a suspicious message, or drop a screenshot to see the hybrid deterministic + AI breakdown.</p>
+        <h3>Ready for Hybrid Inspection</h3>
+        <p>Run a 1-click scenario, paste a suspicious message, or drop a screenshot to inspect:</p>
+        <div class="empty-checklist">
+          <span>🔗 Link-to-domain spoofing &amp; typosquatting</span>
+          <span>🌐 RDAP domain registration age</span>
+          <span>🧠 Social engineering &amp; mobile-money lures</span>
+          <span>🚨 Tailored "I Already Clicked" action steps</span>
+        </div>
       </div>
 
       <div id="report-loading" class="report-loading hidden">
         <div class="spinner"></div>
-        <p>Running deterministic checks, RDAP domain age lookup, and AI tactic analysis...</p>
+        <p>Running deterministic checks, RDAP domain lookup, and AI tactic analysis...</p>
       </div>
 
       <div id="report-error" class="report-error hidden"></div>
@@ -118,8 +146,14 @@
       <div id="report-content" class="report-content hidden">
         <div class="score-hero">
           <div id="score-ring" class="score-ring">
-            <span id="score-value" class="score-value">0</span>
-            <span class="score-max">/100</span>
+            <svg class="score-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="score-track" cx="50" cy="50" r="42" />
+              <circle id="score-arc" class="score-arc" cx="50" cy="50" r="42" />
+            </svg>
+            <div class="score-center">
+              <span id="score-value" class="score-value">0</span>
+              <span class="score-max">/100</span>
+            </div>
           </div>
           <div class="score-meta">
             <div class="badge-row">
