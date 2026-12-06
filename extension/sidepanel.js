@@ -6,6 +6,7 @@
 
   let latestReport = null;
   let selectedShot = null;
+  let pendingOriginPattern = null;
 
   const settingsToggle = document.getElementById("settings-toggle");
   const settingsDrawer = document.getElementById("settings-drawer");
@@ -28,6 +29,7 @@
 
   const spLoading = document.getElementById("sp-loading");
   const spError = document.getElementById("sp-error");
+  const spGrantBtn = document.getElementById("sp-grant-btn");
   const spReport = document.getElementById("sp-report");
   const spScoreBadge = document.getElementById("sp-score-badge");
   const spVerdict = document.getElementById("sp-verdict");
@@ -91,15 +93,17 @@
 
   function showLoading() {
     spError.classList.add("hidden");
+    spGrantBtn.classList.add("hidden");
     spReport.classList.add("hidden");
     spLoading.classList.remove("hidden");
   }
 
-  function showError(msg) {
+  function showError(msg, showGrant = false) {
     spLoading.classList.add("hidden");
     spReport.classList.add("hidden");
     spError.textContent = msg;
     spError.classList.remove("hidden");
+    spGrantBtn.classList.toggle("hidden", !showGrant);
   }
 
   function updateSummary() {
@@ -193,24 +197,16 @@
         files: ["content.js"],
       });
     } catch (err) {
-      let recovered = false;
-      if (tab.url && /^https?:\/\//i.test(tab.url) && chrome.permissions && chrome.permissions.request) {
-        try {
-          const originPattern = `${new URL(tab.url).origin}/*`;
-          const granted = await chrome.permissions.request({ origins: [originPattern] });
-          if (granted) {
-            await chrome.scripting.executeScript({
-              target: { tabId: tab.id },
-              files: ["content.js"],
-            });
-            recovered = true;
-          }
-        } catch (_) {}
+      if (tab.url && /^https?:\/\//i.test(tab.url)) {
+        pendingOriginPattern = `${new URL(tab.url).origin}/*`;
+        showError(
+          "Site access needed on this tab (activeTab only covers the tab where you clicked the toolbar icon).",
+          true
+        );
+      } else {
+        showError(`Cannot scan this restricted page (${err.message}).`);
       }
-      if (!recovered) {
-        showError(`Cannot scan this page (${err.message}). Try clicking the extension toolbar icon on this tab or granting site access.`);
-        return;
-      }
+      return;
     }
 
     let extracted;
@@ -268,6 +264,21 @@
   }
 
   scanPageBtn.addEventListener("click", scanActiveTab);
+
+  spGrantBtn.addEventListener("click", async () => {
+    if (!pendingOriginPattern) return;
+    try {
+      const granted = await chrome.permissions.request({ origins: [pendingOriginPattern] });
+      if (granted) {
+        spGrantBtn.classList.add("hidden");
+        scanActiveTab();
+      } else {
+        showError("Permission was not granted for this site.");
+      }
+    } catch (err) {
+      showError(`Permission request failed: ${err.message}`);
+    }
+  });
 
   // Auto-trigger if opened from context menu
   chrome.storage.local.get(["pendingAutoScanTabId"]).then(async (res) => {
