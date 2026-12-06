@@ -411,6 +411,11 @@
           redacted_counts: counts,
         }),
       });
+      const contentType = resp.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        showError(`Server returned HTTP ${resp.status} (it may still be waking up on Render). Please wait a few seconds and retry.`);
+        return;
+      }
       const data = await resp.json();
       if (!resp.ok) {
         showError(data.detail || "Scan failed.");
@@ -473,6 +478,11 @@
         },
         body: formData,
       });
+      const contentType = resp.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        showError(`Server returned HTTP ${resp.status} (it may still be waking up on Render). Please wait a few seconds and retry.`);
+        return;
+      }
       const data = await resp.json();
       if (!resp.ok) {
         showError(data.detail || "Screenshot analysis failed.");
