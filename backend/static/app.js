@@ -344,7 +344,7 @@
 
     updateSummaryMode();
 
-    if (data.impersonated_brand && data.impersonated_brand.name) {
+    if (data.verdict !== "SAFE" && data.impersonated_brand && data.impersonated_brand.name) {
       brandName.textContent = `Impersonated Brand: ${data.impersonated_brand.name}`;
       brandTip.textContent = data.impersonated_brand.official_verification_tip;
       brandCard.classList.remove("hidden");
