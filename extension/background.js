@@ -17,7 +17,11 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
     if (chrome.sidePanel && chrome.sidePanel.open) {
       await chrome.sidePanel.open({ tabId: tab.id });
     }
-    await chrome.storage.local.set({ pendingAutoScanTabId: tab.id });
+    await chrome.storage.local.set({
+      pendingAutoScanTabId: tab.id,
+      pendingAutoScanTs: Date.now(),
+    });
+    chrome.runtime.sendMessage({ type: "TRIGGER_SCAN", tabId: tab.id }).catch(() => {});
   } catch (err) {
     console.warn("Failed to open side panel from context menu:", err);
   }

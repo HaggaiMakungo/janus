@@ -6,7 +6,7 @@
 
   let latestReport = null;
   let selectedShot = null;
-  let pendingOriginPattern = null;
+  let pendingOrigins = null;
 
   const settingsToggle = document.getElementById("settings-toggle");
   const settingsDrawer = document.getElementById("settings-drawer");
@@ -198,13 +198,18 @@
       });
     } catch (err) {
       if (tab.url && /^https?:\/\//i.test(tab.url)) {
-        pendingOriginPattern = `${new URL(tab.url).origin}/*`;
+        pendingOrigins = [`${new URL(tab.url).origin}/*`];
         showError(
-          "Site access needed on this tab (activeTab only covers the tab where you clicked the toolbar icon).",
+          "Zero-privilege activeTab mode: grant one-time site access below, or right-click the page → 'Scan page with AI Scam Shield'.",
           true
         );
       } else {
-        showError(`Cannot scan this restricted page (${err.message}).`);
+        // Without activeTab on this newly-switched tab, Chrome hides tab.url for privacy.
+        pendingOrigins = ["https://*/*", "http://*/*"];
+        showError(
+          "Zero-privilege activeTab mode: right-click anywhere on this page → 'Scan page with AI Scam Shield' to scan with zero permissions, or click below to grant site access.",
+          true
+        );
       }
       return;
     }
@@ -266,17 +271,25 @@
   scanPageBtn.addEventListener("click", scanActiveTab);
 
   spGrantBtn.addEventListener("click", async () => {
-    if (!pendingOriginPattern) return;
+    if (!pendingOrigins || pendingOrigins.length === 0) return;
     try {
-      const granted = await chrome.permissions.request({ origins: [pendingOriginPattern] });
+      const granted = await chrome.permissions.request({ origins: pendingOrigins });
       if (granted) {
         spGrantBtn.classList.add("hidden");
         scanActiveTab();
       } else {
-        showError("Permission was not granted for this site.");
+        showError("Permission was not granted. You can also right-click the page → 'Scan page with AI Scam Shield'.");
       }
     } catch (err) {
       showError(`Permission request failed: ${err.message}`);
+    }
+  });
+
+  // Listen for context menu trigger even when Side Panel is already open
+  chrome.runtime.onMessage.addListener((msg) => {
+    if (msg && msg.type === "TRIGGER_SCAN") {
+      chrome.storage.local.remove(["pendingAutoScanTabId", "pendingAutoScanTs"]).catch(() => {});
+      scanActiveTab();
     }
   });
 
