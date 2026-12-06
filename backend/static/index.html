@@ -120,7 +120,7 @@
             </div>
 
             <input id="url-input" type="text" placeholder="Suspicious URL or sender domain (optional), e.g. http://paypa1-account-alert.top/verify" />
-            <textarea id="text-input" rows="5" placeholder="Paste any suspicious email, SMS, WhatsApp, or webpage text — or pick a 1-click scenario on the left..."></textarea>
+            <textarea id="text-input" rows="3" placeholder="Paste any suspicious email, SMS, WhatsApp, or webpage text — or pick a 1-click scenario on the left..."></textarea>
             <div id="demo-meta-banner" class="meta-banner hidden"></div>
           </form>
 
@@ -171,14 +171,16 @@
         <div id="report-content" class="report-content hidden">
           <div id="privacy-badge" class="privacy-badge hidden"></div>
 
-          <div class="sub-card bone-card">
-            <div id="summary-heading" class="kicker ink">Analysis Summary</div>
-            <p id="summary-text" class="summary-text"></p>
-          </div>
+          <div class="sub-grid">
+            <div class="sub-card bone-card">
+              <div id="summary-heading" class="kicker ink">Analysis Summary</div>
+              <p id="summary-text" class="summary-text"></p>
+            </div>
 
-          <div class="sub-card">
-            <div class="kicker">What To Do Next</div>
-            <ul id="steps-list" class="steps-list"></ul>
+            <div class="sub-card">
+              <div class="kicker">What To Do Next</div>
+              <ul id="steps-list" class="steps-list"></ul>
+            </div>
           </div>
 
           <div id="panic-card" class="sub-card panic-card hidden">
