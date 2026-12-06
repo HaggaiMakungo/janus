@@ -303,7 +303,7 @@
 
     scoreValue.textContent = String(data.risk_score);
     if (scoreArc) {
-      const circumference = 270;
+      const circumference = 289;
       const clamped = Math.max(0, Math.min(100, Number(data.risk_score) || 0));
       scoreArc.style.strokeDashoffset = String(circumference - (clamped / 100) * circumference);
     }
