@@ -269,15 +269,15 @@ body {
 }
 
 .radar-score {
-  font-size: 30px;
+  font-size: 27px;
   font-weight: 900;
   line-height: 1;
 }
 
 .radar-verdict {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--muted);
   margin-top: 3px;
 }
