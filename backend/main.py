@@ -98,7 +98,7 @@ def _is_trusted_web_origin(request: Request) -> bool:
         return True
     if origin_host in {"localhost", "127.0.0.1"} and server_host in {"localhost", "127.0.0.1", "testserver"}:
         return True
-    if origin_host.endswith(".hf.space"):
+    if origin_host.endswith(".hf.space") or origin_host.endswith(".onrender.com"):
         return True
     return False
 
