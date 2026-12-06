@@ -13,12 +13,9 @@
       <div class="brand">
         <div class="janus-badge" title="JANUS: Looks both ways. The cut is the verdict.">
           <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true">
-            <!-- Left Profile (bone-white) -->
             <path d="M16.2 6H12.5L9.8 8.5L8.6 12.2L6.2 15.8L8.4 16.5V19L9.8 20L9.6 22.8L11.5 24.4V28H16.2V25.2L14.8 23.2V9.5L16.2 6Z" fill="#eceae4"/>
             <rect x="10.8" y="13.2" width="2.4" height="1.4" fill="#0a0a0c"/>
-            <!-- Central Shield Cut-out (verdict color) -->
             <path id="janus-cut" d="M16.8 9.2L18 8.2L19.2 9.2V21.5L18 23.8L16.8 21.5V9.2Z" fill="#52525b"/>
-            <!-- Right Profile (verdict color on Caution/Scam) -->
             <path id="janus-right" d="M19.8 6H23.5L26.2 8.5L27.4 12.2L29.8 15.8L27.6 16.5V19L26.2 20L26.4 22.8L24.5 24.4V28H19.8V25.2L21.2 23.2V9.5L19.8 6Z" fill="#eceae4"/>
             <rect x="22.8" y="13.2" width="2.4" height="1.4" fill="#0a0a0c"/>
           </svg>
@@ -48,8 +45,9 @@
       </div>
     </nav>
 
-    <!-- D1 + D3: Left Radar & Action Rail + Main X-Ray Stage -->
+    <!-- WS-1: 3-Column Command (Left Radar Rail | Center Stage | Right Telemetry Rail) -->
     <main class="workspace-grid">
+      <!-- Column 1: Left Radar & Action Rail -->
       <aside class="rail">
         <div id="score-ring" class="radar-dial">
           <svg class="radar-svg" viewBox="0 0 142 142" aria-hidden="true">
@@ -83,8 +81,8 @@
         <button id="panic-btn" type="button" class="pill red panic-btn">I Already Clicked</button>
       </aside>
 
+      <!-- Column 2: Center Scanner & X-Ray Stage -->
       <section class="stage">
-        <!-- Tab 1: Page / Message Scanner -->
         <div id="tab-text-panel" class="tab-content active">
           <form id="scan-form" class="scan-form">
             <div class="stage-top-bar">
@@ -112,7 +110,6 @@
           </div>
         </div>
 
-        <!-- Tab 2: Screenshot Dropzone -->
         <div id="tab-image-panel" class="tab-content">
           <div id="dropzone" class="dropzone" tabindex="0">
             <input id="image-input" type="file" accept="image/png,image/jpeg,image/webp" hidden />
@@ -133,7 +130,6 @@
           </div>
         </div>
 
-        <!-- Report Area -->
         <div id="report-empty" class="report-empty">
           Paste a message, pick a 1-click scenario from the left rail, or drop a screenshot to inspect links, RDAP domain age, and social-engineering tactics.
         </div>
@@ -148,23 +144,9 @@
         <div id="report-content" class="report-content hidden">
           <div id="privacy-badge" class="privacy-badge hidden"></div>
 
-          <div class="sub-grid">
-            <div class="sub-card bone-card">
-              <div id="summary-heading" class="kicker ink">Analysis Summary</div>
-              <p id="summary-text" class="summary-text"></p>
-            </div>
-
-            <div class="sub-card">
-              <div class="kicker">Hard Evidence &amp; Signals</div>
-              <div id="rdap-pill" class="rdap-pill hidden"></div>
-              <ul id="signals-list" class="signals-list"></ul>
-            </div>
-          </div>
-
-          <div id="brand-card" class="sub-card brand-card hidden">
-            <div class="kicker">Official Verification Tip</div>
-            <p id="brand-name" class="brand-name"></p>
-            <p id="brand-tip" class="brand-tip"></p>
+          <div class="sub-card bone-card">
+            <div id="summary-heading" class="kicker ink">Analysis Summary</div>
+            <p id="summary-text" class="summary-text"></p>
           </div>
 
           <div class="sub-card">
@@ -178,9 +160,42 @@
           </div>
         </div>
       </section>
+
+      <!-- Column 3: Right Telemetry & Guardrails Rail -->
+      <aside class="telemetry-rail">
+        <div id="telemetry-idle" class="telemetry-stack">
+          <div class="sub-card">
+            <div class="kicker">GUARDRAILS // ACTIVE</div>
+            <ul class="guardrail-list">
+              <li><strong>Local PII Scrubbing:</strong> emails, cards, phones &amp; PINs redacted before AI</li>
+              <li><strong>Hard-Evidence Floor:</strong> prompt injections cannot downgrade spoofed domains</li>
+              <li><strong>RDAP Domain Age:</strong> flags newly registered scam infrastructure</li>
+              <li><strong>Zero-XSS DOM:</strong> strict <code>textContent</code> &amp; Shadow DOM isolation</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <div class="kicker">CHROME EXTENSION</div>
+            <p class="telemetry-note">Companion Manifest V3 extension uses <code>activeTab</code> only—dormant until you click Scan.</p>
+          </div>
+        </div>
+
+        <div id="telemetry-live" class="telemetry-stack hidden">
+          <div class="sub-card">
+            <div class="kicker">Hard Evidence &amp; Signals</div>
+            <div id="rdap-pill" class="rdap-pill hidden"></div>
+            <ul id="signals-list" class="signals-list"></ul>
+          </div>
+
+          <div id="brand-card" class="sub-card brand-card hidden">
+            <div class="kicker">Official Verification Tip</div>
+            <p id="brand-name" class="brand-name"></p>
+            <p id="brand-tip" class="brand-tip"></p>
+          </div>
+        </div>
+      </aside>
     </main>
 
-    <!-- F-4: Ultra-Minimal Micro-Bar -->
+    <!-- F-4: Ultra-Minimal Micro-Bar anchored to bottom -->
     <footer class="footer-micro">
       JANUS // AI SCAM SHIELD &bull; ADAPTION STACK + GEMINI VISION &bull; ZERO-XSS DOM
     </footer>

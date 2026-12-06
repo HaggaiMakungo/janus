@@ -32,11 +32,14 @@ body {
   display: none !important;
 }
 
-/* Capped container so full-screen desktop keeps crisp proportions */
+/* Full-height flex container anchoring F-4 footer at bottom */
 .shell-container {
-  max-width: 1060px;
+  max-width: 1340px;
+  min-height: 100vh;
   margin: 0 auto;
-  padding: 20px 18px 28px;
+  padding: 20px 20px 18px;
+  display: flex;
+  flex-direction: column;
 }
 
 /* H-3 + H-4 Capsule Header */
@@ -180,21 +183,31 @@ body {
   cursor: default;
 }
 
-/* D1 + D3 Workspace Grid */
+/* WS-1: 3-Column Command Grid */
 .workspace-grid {
   display: grid;
-  grid-template-columns: 245px 1fr;
+  grid-template-columns: 240px 1fr 295px;
   gap: 14px;
   align-items: start;
 }
 
-@media (max-width: 820px) {
+@media (max-width: 1080px) {
+  .workspace-grid {
+    grid-template-columns: 240px 1fr;
+  }
+  .telemetry-rail {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 780px) {
   .workspace-grid {
     grid-template-columns: 1fr;
   }
 }
 
-.rail {
+.rail,
+.telemetry-rail {
   background: var(--obsidian);
   border: 1px solid var(--border);
   border-radius: 22px;
@@ -202,6 +215,12 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.telemetry-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .radar-dial {
@@ -223,17 +242,9 @@ body {
   transition: stroke-dashoffset 0.55s ease, stroke 0.25s ease;
 }
 
-.radar-dial.safe .radar-arc {
-  stroke: var(--safe);
-}
-
-.radar-dial.caution .radar-arc {
-  stroke: var(--caution);
-}
-
-.radar-dial.high .radar-arc {
-  stroke: var(--danger);
-}
+.radar-dial.safe .radar-arc { stroke: var(--safe); }
+.radar-dial.caution .radar-arc { stroke: var(--caution); }
+.radar-dial.high .radar-arc { stroke: var(--danger); }
 
 .radar-center {
   position: absolute;
@@ -331,7 +342,7 @@ body {
   width: 100%;
 }
 
-/* Main Stage */
+/* Center Stage */
 .stage {
   background: var(--obsidian);
   border: 1px solid var(--border);
@@ -525,7 +536,7 @@ textarea:focus {
   font-size: 13px;
 }
 
-/* Report Sub-Cards */
+/* Sub-Cards */
 .report-empty,
 .report-loading {
   background: var(--obsidian-2);
@@ -573,18 +584,6 @@ textarea:focus {
   color: var(--safe);
 }
 
-.sub-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-@media (max-width: 680px) {
-  .sub-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 .sub-card {
   background: var(--obsidian-2);
   border: 1px solid var(--border);
@@ -616,13 +615,8 @@ textarea:focus {
   margin-bottom: 6px;
 }
 
-.kicker.ink {
-  color: #4a4945;
-}
-
-.kicker.danger-text {
-  color: #ff9c9e;
-}
+.kicker.ink { color: #4a4945; }
+.kicker.danger-text { color: #ff9c9e; }
 
 .summary-text {
   margin: 0;
@@ -646,31 +640,40 @@ textarea:focus {
   font-size: 11.5px;
   color: var(--caution);
   background: rgba(245, 197, 24, 0.12);
-  padding: 4px 8px;
+  padding: 5px 8px;
   border-radius: 8px;
   margin-bottom: 8px;
 }
 
 .signals-list,
-.steps-list {
+.steps-list,
+.guardrail-list {
   margin: 0;
   padding-left: 16px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   font-size: 12.5px;
   line-height: 1.45;
+}
+
+.telemetry-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 .signal-hard { color: #ff9c9e; }
 .signal-soft { color: #f5c518; }
 
-/* F-4 Ultra-Minimal Micro-Bar */
+/* F-4 Ultra-Minimal Micro-Bar anchored at bottom */
 .footer-micro {
+  margin-top: auto;
+  padding-top: 18px;
   text-align: center;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11.5px;
   color: var(--muted);
-  margin-top: 16px;
   letter-spacing: 0.05em;
 }

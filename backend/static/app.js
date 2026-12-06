@@ -121,6 +121,8 @@
   const scoreValue = document.getElementById("score-value");
   const janusCut = document.getElementById("janus-cut");
   const janusRight = document.getElementById("janus-right");
+  const telemetryIdle = document.getElementById("telemetry-idle");
+  const telemetryLive = document.getElementById("telemetry-live");
   const healthStatusPill = document.getElementById("health-status-pill");
   const verdictPill = document.getElementById("verdict-pill");
   const enginePill = document.getElementById("engine-pill");
@@ -296,6 +298,8 @@
     reportEmpty.classList.add("hidden");
     reportError.classList.add("hidden");
     reportContent.classList.remove("hidden");
+    if (telemetryIdle) telemetryIdle.classList.add("hidden");
+    if (telemetryLive) telemetryLive.classList.remove("hidden");
 
     scoreValue.textContent = String(data.risk_score);
     if (scoreArc) {
