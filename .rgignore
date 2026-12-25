@@ -1,0 +1,6 @@
+# Exclude virtualenvs, caches, and runtime data from ripgrep / agent search.
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+data/
